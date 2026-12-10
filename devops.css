@@ -1,0 +1,191 @@
+:root {
+    --accent: #800000; /* VIT Maroon */
+    --ink-primary: #1a1a1a;
+    --ink-secondary: #3f3f46;
+    --ink-muted: #6b7280;
+    --rule-color: #d4d4d8;
+    --paper-bg: #ffffff;
+    --desk-bg: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--desk-bg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+/* A4 Paper Container */
+.resume-sheet {
+    background-color: var(--paper-bg);
+    width: 100%;
+    max-width: 760px;
+    padding: 56px 64px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid var(--accent);
+}
+
+/* Header */
+.resume-header {
+    text-align: center;
+    border-bottom: 2px solid var(--ink-primary);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+}
+
+.resume-header h1 {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+}
+
+.headline {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+}
+
+.separator {
+    color: var(--rule-color);
+}
+
+/* Sections */
+.resume-section {
+    margin-bottom: 26px;
+}
+
+.resume-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-heading {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule-color);
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+}
+
+.summary-text {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+/* Education Entry */
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3px;
+}
+
+.entry-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.date {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.entry-sub {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+}
+
+.school-tag {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    font-style: italic;
+}
+
+/* Skills List */
+.skills-list {
+    list-style-position: inside;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Personal Details Grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 32px;
+    font-size: 0.9rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--rule-color);
+    padding-bottom: 4px;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--ink-secondary);
+}
+
+.detail-value {
+    color: var(--ink-primary);
+}
+
+/* Print Optimization */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+    .resume-sheet {
+        box-shadow: none;
+        padding: 24px 32px;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .resume-sheet {
+        padding: 32px 24px;
+    }
+    .entry-header {
+        flex-direction: column;
+    }
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
